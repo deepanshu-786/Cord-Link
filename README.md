@@ -105,6 +105,8 @@ swift test --package-path macos
 
 Tests use isolated fixture data. Coverage includes USB-only filtering, paths and root protection, cancellation/disconnect, same-size corruption, stalls, inherited pipes, no-overwrite staging, folder trees, intermediate progress, navigation and native promise metadata/handler validation. See [validation checklist](docs/VALIDATION.md), [market feature audit](docs/MARKET-FEATURES.md) and [test notes](docs/TEST-RESULTS.txt).
 
+The [optional CI workflow template](docs/ci-example.yml) can be enabled by placing it in `.github/workflows/ci.yml`. Local test results are documented; no hosted CI success is claimed.
+
 ## Appearance
 
 Choose Appearance for untinted native Liquid Glass on supported macOS, Light/Dark, or custom gradients and a local wallpaper. Theme data remains local. ADB/MTP and appearance toggles support clicks and cursor drags.
