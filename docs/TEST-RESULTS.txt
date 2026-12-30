@@ -1,0 +1,62 @@
+test_cancelled_download_no_partial_final (__main__.EngineTests.test_cancelled_download_no_partial_final) ... ok
+test_disconnected_download_no_partial_final (__main__.EngineTests.test_disconnected_download_no_partial_final) ... ok
+test_listing_special_names (__main__.EngineTests.test_listing_special_names) ... ok
+test_local_copy_size_integrity (__main__.EngineTests.test_local_copy_size_integrity) ... ok
+test_mkdir_and_rename_no_overwrite (__main__.EngineTests.test_mkdir_and_rename_no_overwrite) ... ok
+test_no_overwrite (__main__.EngineTests.test_no_overwrite) ... ok
+test_remote_path_validation (__main__.EngineTests.test_remote_path_validation) ... ok
+test_roundtrip_and_hash (__main__.EngineTests.test_roundtrip_and_hash) ... ok
+test_symlink_not_followed (__main__.EngineTests.test_symlink_not_followed) ... ok
+test_truncated_download (__main__.EngineTests.test_truncated_download) ... ok
+test_usb_only (__main__.EngineTests.test_usb_only) ... ok
+test_volume_outside_root (__main__.EngineTests.test_volume_outside_root) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 1.286s
+
+OK
+MTP adapter: C++17 syntax check against official libmtp public header passed (not linked).
+SwiftUI: native macOS 26 SDK build and real Android hardware tests outstanding.
+
+Cord Link 0.6.1 (2026-12-30):
+Reported symptom: ADB download appeared stuck at 0% although the physical
+phone was actively writing staged files. Independently sampled 78,643,200
+bytes written in 2 seconds (~39 MB/s) to the user's existing download.
+Fixed Swift engine pipe reader to consume OS-level read() results without
+waiting for the full 64 KiB or EOF. Added a fixture regression that requires
+positive intermediate progress >1s before completion and verifies byte content.
+15 engine + 9 native tests passed. Keep existing transfer queue running until
+idle; real-device post-update UI verification still required.
+
+Cord Link 0.7.0:
+Native NSTableView owns row interaction (double click/Return/Cmd+O), selection
+and drag. Explicit Open selected folder action; remote entries published after
+listing, cached ADB volume statistics, stale local requests discarded.
+Finder file promises hand the exact accepted destination URL to the safe
+transfer queue. Multi-item and recursive folder fixtures passed, including
+renamed destination, empty directory, no writes before callback, no writes to
+unrelated left pane, and collision refusal. Existing 15 engine / 10 native
+tests pass. Real Finder drop on a connected handset still needs hands-on test.
+
+Cord Link 0.7.1 pre-release audit:
+- Fixed nested Android symbolic-link path traversal and root alias bypass.
+- Exact child exit no longer waits for inherited descendant pipes; no signals
+  sent to a reaped PID. ADB transfer idle watchdog uses successful unchanged
+  byte samples, 300s default, without limiting legitimate transfer duration.
+- Replaced file promise subclass with standard NSFilePromiseProvider and
+  persistent delegate. Separate local table drag routing; dedicated Finder
+  drag handle and explicit Desktop/folder export menu. Promise jobs show the
+  actual received destination in the regular transfer queue.
+- Native receiver recognizes the provider's actual advertised promise types.
+  Automated CUA initiated real drag sessions but destination acceptance could
+  not be confirmed; a debug-only receiver and fixture app are available for
+  manual OS drag QA. Do not advertise tested physical Finder drops yet.
+Final 0.7.1 regression: 19 engine tests and 10 Swift native tests passed on
+Apple Silicon macOS, including all new path, stall, process-lifecycle and
+file-promise metadata and handler checks. Explicit drag-source gesture started
+a real AppKit dragging session; automated drop destination did not accept.
+Manual Finder/Desktop handoff remains a release gate.
+
+Cord Link 0.7.2: fixture request of lazy NSItemProvider file representation, actual local URL and bytes, multi-item staged folder copy with nested and empty folders, original and left pane unchanged, selection preserved after refresh. Actual Finder acceptance remains unverified.
+
+0.8.0 native mount prototype: macOS registered and user enabled isolated extension. OS on-demand read fetched the generated 65,536-byte file with SHA-256 7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2. Actual restricted XPC bridge with simulated Android and existing transfer engine then materialized 8,388,608 bytes (SHA-256 7d212b9c884f5c77896de960ae17cc341cda43b14d6a971f34ca29ebd4badf7f) and nested file + empty folder. Both downloads recorded Complete in QA transfer history. One folder enumeration initially timed out during overlapping operations; serialization and anchor changes added subsequently. Mount is read-only preview. Physical ADB/MTP mount and actual right-pane drag require hands-on validation.

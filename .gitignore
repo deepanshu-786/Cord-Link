@@ -1,0 +1,14 @@
+build/
+macos/.build/
+.DS_Store
+*.dmg
+*.zip
+
+# Local signing/build products, personal data, accidental dumps
+*.app
+*.dylib
+*.log
+*.partial
+*.mobileprovision
+*.p12
+*.pem

@@ -1,0 +1,11 @@
+# Clear optical Liquid Glass (0.5)
+Apple's WWDC25 [Meet Liquid Glass](https://developer.apple.com/videos/play/wwdc2025/219/) describes dynamic edge lensing, refraction, specular highlights and reflected scattered light. Apple's [Applying Liquid Glass to custom views](https://developer.apple.com/documentation/swiftui/applying-liquid-glass-to-custom-views) documents the clear material, interactive controls and coordinated GlassEffectContainer rendering. [WWDC26](https://developer.apple.com/videos/play/wwdc2026/102/) describes the improved edges and system translucency preference. The renderer is Apple native, not a custom look-alike.
+- Neutral light and dark backdrops; custom gradient or wallpaper remains behind all glass. Visible ambient backdrop colors are refraction, not a theme tint.
+- ADB/MTP and theme segmented buttons use the clear interactive selection lens in a native glass group. No theme-colored selection fill.
+- Clear optical slider thumb, neutral track, real value mapping, keyboard and native accessibility representation.
+- Clear toggle thumb, neutral on/off track, native toggle accessibility representation.
+- Header/footer actions, transfer arrows and appearance actions use native clear glass button style and capsule shapes. File panes, status and transfer panel use clear glass surfaces. Window uses Apple's translucent material rather than a fake full-window lens.
+- No explicit colored glass tint; neutral standard list selection and progress styles. Color swatches intentionally represent their associated custom gradient colors. Native contrast, Reduce Transparency and system Liquid Glass preferences remain honored; no global system settings are changed.
+
+## 0.5.4 selector refinement
+Interactive native clear glass is restored to the moving selection lens. The selected label is foreground content of that lens (never duplicated under it), and the underlying track is a neutral luminance gradient. Labels under the moving lens are hidden so the optical engine bends only the background. Click and drag share a position transition, while the asynchronous transport-discovery lock no longer dims the glass or animates the rest of the window. No synthetic refraction shader or system preference modifications.

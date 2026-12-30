@@ -1,0 +1,39 @@
+name: Bug report
+description: Report a transfer, browsing, or interface issue
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: issue
+    attributes:
+      label: What happened?
+      description: Describe the expected and actual behavior.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Cord Link version, macOS version, Mac architecture, Android model
+    validations:
+      required: true
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Transport
+      options:
+        - ADB
+        - MTP
+        - Not applicable
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Optional redacted diagnostics
+      description: Remove private file names, paths, serial numbers and credentials.
